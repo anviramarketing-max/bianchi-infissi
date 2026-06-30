@@ -1,0 +1,2 @@
+﻿import Gallery from '../components/Gallery';
+export default function WorksPage(){return <section className="section bg-cloud"><div className="section-head"><div><p className="eyebrow">Realizzazioni</p><h1>I nostri lavori</h1><p className="lead">Una selezione di realizzazioni, installazioni e dettagli che raccontano la qualità delle soluzioni Bianchi Infissi. Le immagini sono placeholder e possono essere sostituite facilmente con foto reali.</p></div></div><Gallery/></section>}

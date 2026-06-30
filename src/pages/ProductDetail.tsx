@@ -1,0 +1,11 @@
+﻿import { Link, useParams } from 'react-router-dom';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import ContactForm from '../components/ContactForm';
+import ProductCard from '../components/ProductCard';
+import { products } from '../data/products';
+
+export default function ProductDetail(){
+ const { slug } = useParams(); const product = products.find(p=>p.slug===slug) || products[0]; const related = products.filter(p=>p.slug!==product.slug).slice(0,3); const Icon = product.icon;
+ return <><section className="bg-ink text-white"><div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-2 lg:px-8"><div><Link className="text-white/60" to="/prodotti-servizi">Prodotti e Servizi</Link><h1 className="mt-4 text-4xl font-black md:text-5xl">{product.title}</h1><p className="mt-5 text-lg leading-8 text-white/78">{product.description}</p><Link className="btn btn-bronze mt-7" to="/contatti">Richiedi preventivo per questo prodotto</Link></div><div className="relative overflow-hidden rounded-lg"><img src={product.image} alt={product.title} className="h-full min-h-80 w-full object-cover"/><span className="absolute bottom-5 left-5 grid h-14 w-14 place-items-center rounded bg-white text-steel"><Icon/></span></div></div></section><section className="section"><div className="grid gap-8 lg:grid-cols-3"><div className="lg:col-span-2"><h2>Vantaggi e applicazioni</h2><div className="mt-6 grid gap-5 md:grid-cols-2"><Box title="Vantaggi" items={product.benefits}/><Box title="Applicazioni" items={product.applications}/></div></div><ContactForm compact/></div></section><section className="section bg-cloud"><div className="section-head"><div><p className="eyebrow">Prodotti correlati</p><h2>Altre soluzioni utili</h2></div><Link className="link" to="/prodotti-servizi">Tutti i prodotti <ArrowRight size={18}/></Link></div><div className="grid gap-5 md:grid-cols-3">{related.map((p,i)=><ProductCard key={p.slug} product={p} index={i}/>)}</div></section></>;
+}
+function Box({title,items}:{title:string;items:string[]}){return <div className="rounded-lg border border-black/8 bg-white p-6 shadow-sm"><h3 className="font-bold text-ink">{title}</h3><ul className="mt-4 grid gap-3">{items.map(i=><li className="flex gap-2 text-ink/70" key={i}><CheckCircle2 className="text-tech" size={18}/>{i}</li>)}</ul></div>}
